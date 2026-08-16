@@ -3,17 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace Windows.Phone.Reactor
 {
     public class ReactorApp
     {
-        private static Reconciler _reconciler = new Reconciler();
-        private static Component _root;
-        private static ContentControl _host;
+        private Reconciler _reconciler = new Reconciler();
+        private Component _root;
+        private ContentControl _host;
+        private Element _previousTree;
+        private FrameworkElement _rootControl;
 
-        public static void Run(Component rootComponent, ContentControl host)
+        public void Run(Component rootComponent, ContentControl host)
         {
             _root = rootComponent;
             _host = host;
@@ -21,11 +24,20 @@ namespace Windows.Phone.Reactor
             RenderCycle();
         }
 
-        private static void RenderCycle()
+        private void RenderCycle()
         {
             _root.HookIndex = 0;
             Element tree = _root.Render();
-            _host.Content = _reconciler.Mount(tree);
+
+            FrameworkElement newControl = _reconciler.Reconcile(_previousTree, tree, _rootControl);
+
+            if (!ReferenceEquals(newControl, _rootControl))
+            {
+                _rootControl = newControl;
+                _host.Content = _rootControl;
+            }
+
+            _previousTree = tree;
         }
     }
 }
