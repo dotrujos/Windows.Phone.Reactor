@@ -1,4 +1,4 @@
-# WindowsPhone.Reactor
+# Windows.Phone.Reactor
 
 [![Status](https://img.shields.io/badge/status-early%20prototype-orange)]()
 [![Build](https://img.shields.io/badge/build-not%20set%20up-lightgrey)]()
