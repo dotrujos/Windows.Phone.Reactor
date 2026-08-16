@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.21005.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{AACA3D0C-4C6D-4CB8-AFC5-E3AC0C8ED1AF}"
+	ProjectSection(SolutionItems) = preProject
+		LICENSE = LICENSE
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Samples", "Samples", "{EE6C9EBA-CAFD-4B25-ABF8-754F33478E04}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorld", "Samples\HelloWorld\HelloWorld.csproj", "{F21913ED-9871-4D95-990E-C8D12FB9D5B1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Source", "Source", "{02897FDE-9CC0-46A2-AB4F-09E39F3053CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Windows.Phone.Reactor", "Source\Windows.Phone.Reactor\Windows.Phone.Reactor.csproj", "{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|ARM = Debug|ARM
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|ARM = Release|ARM
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|ARM.ActiveCfg = Debug|ARM
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|ARM.Build.0 = Debug|ARM
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|ARM.Deploy.0 = Debug|ARM
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|x86.ActiveCfg = Debug|x86
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|x86.Build.0 = Debug|x86
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Debug|x86.Deploy.0 = Debug|x86
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|ARM.ActiveCfg = Release|ARM
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|ARM.Build.0 = Release|ARM
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|ARM.Deploy.0 = Release|ARM
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|x86.ActiveCfg = Release|x86
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|x86.Build.0 = Release|x86
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1}.Release|x86.Deploy.0 = Release|x86
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Debug|ARM.ActiveCfg = Debug|ARM
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Debug|ARM.Build.0 = Debug|ARM
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Debug|x86.ActiveCfg = Debug|x86
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Debug|x86.Build.0 = Debug|x86
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|ARM.ActiveCfg = Release|ARM
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|ARM.Build.0 = Release|ARM
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|x86.ActiveCfg = Release|x86
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|x86.Build.0 = Release|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F21913ED-9871-4D95-990E-C8D12FB9D5B1} = {EE6C9EBA-CAFD-4B25-ABF8-754F33478E04}
+		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7} = {02897FDE-9CC0-46A2-AB4F-09E39F3053CE}
+	EndGlobalSection
+EndGlobal
