@@ -19,7 +19,7 @@ namespace HelloWorld
         public MainPage()
         {
             InitializeComponent();
-            ReactorApp.Run(new HelloWorldComponent(), ReactorHost);
+            new ReactorApp().Run(new HelloWorldComponent(), ReactorHost);
             // Sample code to localize the ApplicationBar
             //BuildLocalizedApplicationBar();
         }

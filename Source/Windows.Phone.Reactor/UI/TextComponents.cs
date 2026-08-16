@@ -25,5 +25,14 @@ namespace Windows.Phone.Reactor.UI
             el.Props.Add("Click", onClick);
             return el;
         }
+
+        protected ControlElement TextBox(string text, Action<string> onTextChanged)
+        {
+            ControlElement el = new ControlElement();
+            el.ControlType = typeof(TextBox);
+            el.Props.Add("Text", text);
+            el.Props.Add("TextChanged", onTextChanged);
+            return el;
+        }
     }
 }
