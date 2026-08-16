@@ -20,6 +20,17 @@ namespace Windows.Phone.Reactor
             FrameworkElement control = (FrameworkElement)Activator.CreateInstance(ce.ControlType);
             foreach (KeyValuePair<string, object> kv in ce.Props)
             {
+                if (kv.Key == "Click")
+                {
+                    Button btn = control as Button;
+                    if (btn != null)
+                    {
+                        Action handler = (Action)kv.Value;
+                        btn.Click += delegate(object s, RoutedEventArgs e) { handler(); };
+                    }
+                    continue;
+                }
+
                 PropertyInfo prop = control.GetType().GetProperty(kv.Key);
                 if (prop != null && prop.CanWrite)
                     prop.SetValue(control, kv.Value);

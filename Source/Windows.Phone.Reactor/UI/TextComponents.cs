@@ -16,5 +16,14 @@ namespace Windows.Phone.Reactor.UI
             el.Props.Add("Text", text);
             return el;
         }
+
+        protected ControlElement Button(string text, Action onClick)
+        {
+            ControlElement el = new ControlElement();
+            el.ControlType = typeof(Button);
+            el.Props.Add("Content", text);
+            el.Props.Add("Click", onClick);
+            return el;
+        }
     }
 }
