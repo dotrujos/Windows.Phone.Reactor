@@ -8,6 +8,8 @@ using System.Windows.Navigation;
 using Microsoft.Phone.Controls;
 using Microsoft.Phone.Shell;
 using HelloWorld.Resources;
+using Windows.Phone.Reactor;
+using HelloWorld.Components;
 
 namespace HelloWorld
 {
@@ -17,7 +19,7 @@ namespace HelloWorld
         public MainPage()
         {
             InitializeComponent();
-
+            ReactorApp.Run(new HelloWorldComponent(), ReactorHost);
             // Sample code to localize the ApplicationBar
             //BuildLocalizedApplicationBar();
         }
