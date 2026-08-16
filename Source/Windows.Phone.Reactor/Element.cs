@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace Windows.Phone.Reactor
 {
@@ -26,6 +27,12 @@ namespace Windows.Phone.Reactor
         public ControlElement FontSize(int size)
         {
             Props.Add("FontSize", size);
+            return this;
+        }
+
+        public ControlElement Margin(Thickness margin)
+        {
+            Props.Add("Margin", margin);
             return this;
         }
     }
