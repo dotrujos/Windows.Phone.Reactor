@@ -24,6 +24,12 @@ namespace Windows.Phone.Reactor
             Children = new List<Element>();
         }
 
+        public ControlElement WithKey(string key)
+        {
+            Key = key;
+            return this;
+        }
+
         public ControlElement FontSize(int size)
         {
             Props.Add("FontSize", size);

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,11 +9,34 @@ namespace Windows.Phone.Reactor
 {
     public abstract class Component : TextComponents
     {
-        public List<object> Hooks = new List<object>();
-        public int HookIndex;
-        public Action RequestRender;
+        internal List<Hook> Hooks = new List<Hook>();
+        internal int HookIndex;
+        internal Action RequestRender;
+        internal Element Rendered;
 
         public abstract Element Render();
+
+        public Component WithKey(string key)
+        {
+            Key = key;
+            return this;
+        }
+
+        internal Element RenderTree()
+        {
+            HookIndex = 0;
+            return Render();
+        }
+
+        // A new instance is created on every render pass, so the surviving
+        // instance hands its hooks over to the one describing the same slot.
+        internal void AdoptStateFrom(Component previous)
+        {
+            Hooks = previous.Hooks;
+
+            for (int i = 0; i < Hooks.Count; i++)
+                Hooks[i].RequestRender = OnStateChanged;
+        }
 
         protected State<T> UseState<T>(T initial)
         {

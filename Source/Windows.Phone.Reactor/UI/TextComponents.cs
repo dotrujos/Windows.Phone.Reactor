@@ -7,7 +7,7 @@ using System.Windows.Controls;
 
 namespace Windows.Phone.Reactor.UI
 {
-    public class TextComponents : StackComponents
+    public abstract class TextComponents : StackComponents
     {
         protected ControlElement TextBlock(string text)
         {

@@ -7,7 +7,7 @@ using System.Windows.Controls;
 
 namespace Windows.Phone.Reactor.UI
 {
-    public class StackComponents
+    public abstract class StackComponents : Element
     {
         protected ControlElement VStack(params Element[] children)
         {

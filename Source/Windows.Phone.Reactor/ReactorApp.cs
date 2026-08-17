@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,16 +20,13 @@ namespace Windows.Phone.Reactor
         {
             _root = rootComponent;
             _host = host;
-            _root.RequestRender = RenderCycle;
+            _reconciler.RequestRender = RenderCycle;
             RenderCycle();
         }
 
         private void RenderCycle()
         {
-            _root.HookIndex = 0;
-            Element tree = _root.Render();
-
-            FrameworkElement newControl = _reconciler.Reconcile(_previousTree, tree, _rootControl);
+            FrameworkElement newControl = _reconciler.Reconcile(_previousTree, _root, _rootControl);
 
             if (!ReferenceEquals(newControl, _rootControl))
             {
@@ -37,7 +34,7 @@ namespace Windows.Phone.Reactor
                 _host.Content = _rootControl;
             }
 
-            _previousTree = tree;
+            _previousTree = _root;
         }
     }
 }

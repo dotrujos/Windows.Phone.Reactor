@@ -16,21 +16,55 @@ namespace Windows.Phone.Reactor
 
         private HashSet<FrameworkElement> _updating = new HashSet<FrameworkElement>();
 
+        public Action RequestRender;
+
         public FrameworkElement Reconcile(Element oldElement, Element newElement, FrameworkElement existingControl)
         {
+            Component newComponent = newElement as Component;
+            if (newComponent != null)
+                return ReconcileComponent(oldElement as Component, newComponent, existingControl);
+
             ControlElement newCe = newElement as ControlElement;
             if (newCe == null)
                 throw new NotSupportedException("Unsupported element type.");
 
             ControlElement oldCe = oldElement as ControlElement;
 
-            if (existingControl == null || oldCe == null || oldCe.ControlType != newCe.ControlType)
+            if (existingControl == null || oldCe == null || oldCe.ControlType != newCe.ControlType || !IsSameKey(oldCe, newCe))
                 return Mount(newCe);
 
             UpdateProps(existingControl, oldCe, newCe);
             ReconcileChildren(existingControl, oldCe, newCe);
 
             return existingControl;
+        }
+
+        private FrameworkElement ReconcileComponent(Component oldComponent, Component newComponent, FrameworkElement existingControl)
+        {
+            bool mounting = existingControl == null
+                || oldComponent == null
+                || oldComponent.GetType() != newComponent.GetType()
+                || !IsSameKey(oldComponent, newComponent);
+
+            if (!mounting)
+                newComponent.AdoptStateFrom(oldComponent);
+
+            newComponent.RequestRender = RequestRender;
+
+            // Read before rendering: on the root the old and new instance are the same object.
+            Element oldRendered = mounting ? null : oldComponent.Rendered;
+
+            newComponent.Rendered = newComponent.RenderTree();
+
+            if (newComponent.Rendered == null)
+                throw new NotSupportedException("A component must render an element.");
+
+            return Reconcile(oldRendered, newComponent.Rendered, mounting ? null : existingControl);
+        }
+
+        private bool IsSameKey(Element oldElement, Element newElement)
+        {
+            return string.Equals(oldElement.Key, newElement.Key);
         }
 
         private FrameworkElement Mount(ControlElement ce)
