@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Windows.Phone.Reactor.Navigation;
 using Windows.Phone.Reactor.UI;
 
 namespace Windows.Phone.Reactor
@@ -11,10 +12,19 @@ namespace Windows.Phone.Reactor
     {
         internal List<Hook> Hooks = new List<Hook>();
         internal int HookIndex;
-        internal Action RequestRender;
+        internal RenderContext Context;
         internal Element Rendered;
 
         public abstract Element Render();
+
+        /// <summary>
+        /// The page stack this component is rendering inside of. Null before the first
+        /// render, and null again once the component has left the tree.
+        /// </summary>
+        protected Navigator Navigation
+        {
+            get { return Context == null ? null : Context.Navigation; }
+        }
 
         public Component WithKey(string key)
         {
@@ -45,7 +55,7 @@ namespace Windows.Phone.Reactor
             for (int i = 0; i < Hooks.Count; i++)
                 Hooks[i].RequestRender = null;
 
-            RequestRender = null;
+            Context = null;
             Rendered = null;
         }
 
@@ -66,8 +76,8 @@ namespace Windows.Phone.Reactor
 
         private void OnStateChanged()
         {
-            if (RequestRender != null)
-                RequestRender.Invoke();
+            if (Context != null && Context.RequestRender != null)
+                Context.RequestRender.Invoke();
         }
     }
 }

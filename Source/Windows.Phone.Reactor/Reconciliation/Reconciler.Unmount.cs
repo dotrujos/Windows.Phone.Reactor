@@ -17,8 +17,11 @@ namespace Windows.Phone.Reactor.Reconciliation
         /// Components let go of their hooks and every control drops out of the event
         /// registry. Either argument may be null; whichever one is available drives the
         /// walk, so a subtree can still be released when its element tree is unknown.
+        ///
+        /// Public because a whole page can be dropped from outside a render pass, when it
+        /// leaves the navigation stack.
         /// </summary>
-        private void Unmount(Element element, FrameworkElement control)
+        public void Unmount(Element element, FrameworkElement control)
         {
             Component component = element as Component;
             if (component != null)

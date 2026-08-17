@@ -85,8 +85,12 @@
   <ItemGroup>
     <Compile Include="Component.cs" />
     <Compile Include="Element.cs" />
+    <Compile Include="Navigation\INavigationHost.cs" />
+    <Compile Include="Navigation\NavigationEntry.cs" />
+    <Compile Include="Navigation\Navigator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ReactorApp.cs" />
+    <Compile Include="RenderContext.cs" />
     <Compile Include="Reconciliation\EventBinder.cs" />
     <Compile Include="Reconciliation\PropertyWriter.cs" />
     <Compile Include="Reconciliation\Reconciler.cs" />

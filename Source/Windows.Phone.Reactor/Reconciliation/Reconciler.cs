@@ -17,7 +17,11 @@ namespace Windows.Phone.Reactor.Reconciliation
         private EventBinder _events = new EventBinder();
         private PropertyWriter _properties = new PropertyWriter();
 
-        public Action RequestRender;
+        /// <summary>
+        /// Handed to every component rendered from here on. The app swaps it before each
+        /// pass so that components end up holding the context of the page they belong to.
+        /// </summary>
+        public RenderContext Context;
 
         public FrameworkElement Reconcile(Element oldElement, Element newElement, FrameworkElement existingControl)
         {
@@ -62,7 +66,7 @@ namespace Windows.Phone.Reactor.Reconciliation
                 newComponent.AdoptStateFrom(oldComponent);
             }
 
-            newComponent.RequestRender = RequestRender;
+            newComponent.Context = Context;
 
             // Read before rendering: on the root the old and new instance are the same object.
             Element oldRendered = mounting ? null : oldComponent.Rendered;

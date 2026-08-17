@@ -17,6 +17,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Source", "Source", "{02897F
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Windows.Phone.Reactor", "Source\Windows.Phone.Reactor\Windows.Phone.Reactor.csproj", "{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NavigationExample", "Samples\NavigationExample\NavigationExample.csproj", "{3846C58C-08DA-40D2-81B7-9432CA7188F7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,12 +59,31 @@ Global
 		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|ARM.Build.0 = Release|ARM
 		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|x86.ActiveCfg = Release|x86
 		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7}.Release|x86.Build.0 = Release|x86
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|ARM.ActiveCfg = Debug|ARM
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|ARM.Build.0 = Debug|ARM
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|ARM.Deploy.0 = Debug|ARM
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|x86.ActiveCfg = Debug|x86
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|x86.Build.0 = Debug|x86
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Debug|x86.Deploy.0 = Debug|x86
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|ARM.ActiveCfg = Release|ARM
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|ARM.Build.0 = Release|ARM
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|ARM.Deploy.0 = Release|ARM
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|x86.ActiveCfg = Release|x86
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|x86.Build.0 = Release|x86
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7}.Release|x86.Deploy.0 = Release|x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{F21913ED-9871-4D95-990E-C8D12FB9D5B1} = {EE6C9EBA-CAFD-4B25-ABF8-754F33478E04}
+		{3846C58C-08DA-40D2-81B7-9432CA7188F7} = {EE6C9EBA-CAFD-4B25-ABF8-754F33478E04}
 		{3ECE688E-7CEE-4972-BAC4-39F6E214FAE7} = {02897FDE-9CC0-46A2-AB4F-09E39F3053CE}
 	EndGlobalSection
 EndGlobal
