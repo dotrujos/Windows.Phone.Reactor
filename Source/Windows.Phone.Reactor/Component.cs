@@ -38,6 +38,17 @@ namespace Windows.Phone.Reactor
                 Hooks[i].RequestRender = OnStateChanged;
         }
 
+        // Leaving the tree: stale references to a hook must no longer be able
+        // to schedule a render for a component that is no longer on screen.
+        internal void Unmount()
+        {
+            for (int i = 0; i < Hooks.Count; i++)
+                Hooks[i].RequestRender = null;
+
+            RequestRender = null;
+            Rendered = null;
+        }
+
         protected State<T> UseState<T>(T initial)
         {
             int index = HookIndex++;
